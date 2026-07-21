@@ -10,7 +10,8 @@ return {
     { "<leader>df", "<cmd>DiffviewOpen<CR>", desc = "DiffviewOpen" },
     { "<leader>dfc","<cmd>DiffviewClose<CR>", desc = "DiffviewClose" },
     { "<leader>tf", "<cmd>DiffviewToggleFiles<CR>", desc = "DiffviewToggleFiles" },
-    { "<leader>fh", "<cmd>DiffviewFileHistory<CR>", desc = "DiffviewFileHistory" },
+    { "<leader>fh", "<cmd>DiffviewFileHistory %<CR>", desc = "DiffviewFileHistory (current file)" },
+    { "<leader>fha", "<cmd>DiffviewFileHistory<CR>", desc = "DiffviewFileHistory (whole branch)" },
   },
   config = function()
     require("neogit").setup {
