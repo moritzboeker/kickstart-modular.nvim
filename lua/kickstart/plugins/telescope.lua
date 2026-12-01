@@ -145,6 +145,40 @@ return {
       -- Shortcut for searching directories and live grep or finding files in selected directory
       vim.keymap.set("n", "<leader>sdg", "<cmd>Telescope dir live_grep<CR>", { noremap = true, silent = true, desc = '[S]earch [D]irectories and live [G]rep in selected directory'})
       vim.keymap.set("n", "<leader>sdf", "<cmd>Telescope dir find_files<CR>", { noremap = true, silent = true, desc = '[S]earch [D]irectories and [F]ind files in selected directory'})
+
+      -- Two-stage search: 1) filter files, 2) <CR> (Enter) live greps in all files still matching the prompt
+      -- Filter uses fzf syntax (telescope-fzf-native), not globs:
+      --   .cpp$               path ends in `.cpp`
+      --   .cpp$ | .hpp$       either ending
+      --   src/ .cpp$ !test    under `src/`, ends in `.cpp`, no `test` in path
+      vim.keymap.set('n', '<leader>sfg', function()
+        local actions = require 'telescope.actions'
+        local action_state = require 'telescope.actions.state'
+        builtin.find_files {
+          prompt_title = 'Filter Files (<CR> grep in all matches)',
+          attach_mappings = function(prompt_bufnr)
+            actions.select_default:replace(function()
+              local picker = action_state.get_current_picker(prompt_bufnr)
+              local files = {}
+              for entry in picker.manager:iter() do
+                table.insert(files, entry.path or entry.value)
+              end
+              actions.close(prompt_bufnr)
+              if vim.tbl_isempty(files) then
+                vim.notify('No files matched', vim.log.levels.WARN)
+                return
+              end
+              vim.schedule(function()
+                builtin.live_grep {
+                  search_dirs = files,
+                  prompt_title = ('Live Grep in %d files'):format(#files),
+                }
+              end)
+            end)
+            return true
+          end,
+        }
+      end, { desc = '[S]earch [F]iles, then live [G]rep in all matches' })
     end,
   },
 }
