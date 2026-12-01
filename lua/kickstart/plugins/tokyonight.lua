@@ -32,11 +32,9 @@ return {
         if result:match("dark") then
           vim.o.background = "dark"
           vim.cmd.colorscheme("tokyonight-night")
-          vim.api.nvim_set_hl(0, "DiffText", {}) -- This highlighting was bothering me -> deactivate
         else
           vim.o.background = "light"
           vim.cmd.colorscheme("tokyonight-day")
-          vim.api.nvim_set_hl(0, "DiffText", {}) -- This highlighting was bothering me -> deactivate
         end
       end
 
