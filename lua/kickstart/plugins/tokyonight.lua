@@ -21,6 +21,9 @@ return {
           colors.hint = colors.orange
           colors.error = "#ff0000"
         end,
+        on_highlights = function(hl, c)
+          hl.GitSignsCurrentLineBlame = { fg = c.purple, italic = false }
+        end,
       })
       -- Apply startup theme via GNOME detection
       local function apply_tokyonight_theme()
