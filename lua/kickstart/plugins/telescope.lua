@@ -43,9 +43,6 @@ return {
       {
         'bi0ha2ard/telescope-ros.nvim',
       },
-      {
-        'princejoogie/dir-telescope.nvim',
-      },
     },
     config = function()
       -- Telescope is a fuzzy finder that comes with a lot of different things that
@@ -155,10 +152,6 @@ return {
       vim.keymap.set('n', '<leader>srf', function()
         require('telescope').extensions.ros.packages{cwd="/home/moritz/git/dev/nav2_ws/"}
       end, { desc = '[S]earch [R]OS packages and [F]ind files in selected package'})
-
-      -- Shortcut for searching directories and live grep or finding files in selected directory
-      vim.keymap.set("n", "<leader>sdg", "<cmd>Telescope dir live_grep<CR>", { noremap = true, silent = true, desc = '[S]earch [D]irectories and live [G]rep in selected directory'})
-      vim.keymap.set("n", "<leader>sdf", "<cmd>Telescope dir find_files<CR>", { noremap = true, silent = true, desc = '[S]earch [D]irectories and [F]ind files in selected directory'})
 
       -- Two-stage search: 1) filter files, 2) <CR> (Enter) live greps in all files still matching the prompt
       -- Filter uses fzf syntax (telescope-fzf-native), not globs:
