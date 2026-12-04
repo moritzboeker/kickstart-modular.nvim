@@ -69,6 +69,15 @@ return {
 
       -- [[ Configure Telescope ]]
       -- See `:help telescope` and `:help telescope.setup()`
+      -- Returns a Telescope action that closes the current picker and opens builtin `name` in the same cwd
+      local function switch_picker(name)
+        return function(prompt_bufnr)
+          local cwd = require('telescope.actions.state').get_current_picker(prompt_bufnr).cwd
+          require('telescope.actions').close(prompt_bufnr)
+          require('telescope.builtin')[name] { cwd = cwd }
+        end
+      end
+
       require('telescope').setup {
         -- You can put your default mappings / updates / etc. in here
         --  All the info you're looking for is in `:help telescope.setup()`
@@ -78,7 +87,12 @@ return {
         --     i = { ['<c-enter>'] = 'to_fuzzy_refine' },
         --   },
         -- },
-        -- pickers = {}
+        -- <C-f> / <C-g>: switch between find_files and live_grep, keeping the picker's directory
+        -- (e.g. the package picked via <leader>srf or the directory picked via <leader>sdf)
+        pickers = {
+          find_files = { mappings = { i = { ['<C-g>'] = switch_picker 'live_grep' }, n = { ['<C-g>'] = switch_picker 'live_grep' } } },
+          live_grep = { mappings = { i = { ['<C-f>'] = switch_picker 'find_files' }, n = { ['<C-f>'] = switch_picker 'find_files' } } },
+        },
         extensions = {
           ['ui-select'] = {
             require('telescope.themes').get_dropdown(),
