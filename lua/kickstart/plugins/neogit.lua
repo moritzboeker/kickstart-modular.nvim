@@ -8,7 +8,7 @@ return {
   keys = {
     { "<leader>ng", "<cmd>Neogit<CR>", desc = "Neogit" },
     { "<leader>df", "<cmd>DiffviewOpen<CR>", desc = "DiffviewOpen" },
-    { "<leader>dfc","<cmd>DiffviewClose<CR>", desc = "DiffviewClose" },
+    { "<leader>dc","<cmd>DiffviewClose<CR>", desc = "DiffviewClose" },
     { "<leader>tf", "<cmd>DiffviewToggleFiles<CR>", desc = "DiffviewToggleFiles" },
     { "<leader>fh", "<cmd>DiffviewFileHistory %<CR>", desc = "DiffviewFileHistory (current file)" },
     { "<leader>fha", "<cmd>DiffviewFileHistory<CR>", desc = "DiffviewFileHistory (whole branch)" },
